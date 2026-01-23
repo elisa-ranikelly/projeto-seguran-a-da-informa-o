@@ -16,13 +16,6 @@ public class CriptoSimetrica {
         return keyGenerator.generateKey();
     }
 
-    public static IvParameterSpec geraIv() {
-        byte[] vetorInicializacao = new byte[16]; //128 bits
-        SecureRandom secureRandom = new SecureRandom();
-        secureRandom.nextBytes(vetorInicializacao);
-        return new IvParameterSpec(vetorInicializacao);
-    }
-    
     public static IvParameterSpec geraIv(SecureRandom secureRandom) {
         byte[] vetorInicializacao = new byte[16]; //128 bits
         secureRandom.nextBytes(vetorInicializacao);
@@ -41,21 +34,4 @@ public class CriptoSimetrica {
         byte[] textoAberto = decipher.doFinal(textoCifrado);
         return new String(textoAberto);
     }
-
-    /*public static void main(String[] args) throws Exception {
-        SecretKey chaveSimetrica = geraChave();
-        IvParameterSpec iv = geraIv();
-
-        String mensagem = "Boletim escolar do aluno";
-
-        System.out.println("Mensagem Original: " + mensagem);
-
-        byte[] textoCifrado = encripta(mensagem, chaveSimetrica, iv);
-
-        System.out.println("Mensagem Criptografada: " + textoCifrado);
-
-        String mensagemAberta = decripta(textoCifrado, chaveSimetrica, iv);
-
-        System.out.println("Mensagem Descriptografada: " + mensagemAberta);
-    }*/
 }

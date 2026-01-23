@@ -86,6 +86,5 @@ public class PaisApp {
         }
 
         System.out.println("\n Conteúdo final do boletim:");
-        System.out.println(boletim);
-    }
+        System.out.println(boletim);    }
 }
