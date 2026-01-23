@@ -22,6 +22,12 @@ public class CriptoSimetrica {
         secureRandom.nextBytes(vetorInicializacao);
         return new IvParameterSpec(vetorInicializacao);
     }
+    
+    public static IvParameterSpec geraIv(SecureRandom secureRandom) {
+        byte[] vetorInicializacao = new byte[16]; //128 bits
+        secureRandom.nextBytes(vetorInicializacao);
+        return new IvParameterSpec(vetorInicializacao);
+    }
 
     public static byte[] encripta(String mensagem, SecretKey chave, IvParameterSpec iv) throws Exception {
         Cipher cipher = Cipher.getInstance("AES/CFB8/NoPadding");

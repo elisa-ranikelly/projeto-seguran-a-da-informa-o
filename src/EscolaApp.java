@@ -9,6 +9,7 @@ import javax.crypto.spec.IvParameterSpec;
 import java.io.IOException;
 import java.security.KeyPair;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.util.Base64;
 
 public class EscolaApp {
@@ -25,10 +26,18 @@ public class EscolaApp {
         ArquivoUtil.escrever(base + "boletim-luciana.txt", boletimLuciana);
 
         SecretKey chaveAES = CriptoSimetrica.geraChave();
-        IvParameterSpec iv = CriptoSimetrica.geraIv();
+        SecureRandom randomIV = SecureRandom.getInstance("SHA1PRNG");
+        randomIV.setSeed(54321);
+        IvParameterSpec iv = CriptoSimetrica.geraIv(randomIV);
 
-        KeyPair chavesPais = CriptoAssimetrica.geraParChaves();
-        KeyPair chavesEscola = AssinaturaDigital.geraParChaves();
+        // Usar seeds fixas para garantir chaves consistentes (simulação acadêmica)
+        SecureRandom randomPais = SecureRandom.getInstance("SHA1PRNG");
+        randomPais.setSeed(12345);
+        KeyPair chavesPais = CriptoAssimetrica.geraParChaves(randomPais);
+        
+        SecureRandom randomEscola = SecureRandom.getInstance("SHA1PRNG");
+        randomEscola.setSeed(67890);
+        KeyPair chavesEscola = AssinaturaDigital.geraParChaves(randomEscola);
 
 
         // boletim elisa

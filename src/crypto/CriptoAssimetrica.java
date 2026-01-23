@@ -6,6 +6,7 @@ import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
 import java.security.PublicKey;
+import java.security.SecureRandom;
 import java.util.HexFormat;
 
 public class CriptoAssimetrica {
@@ -13,6 +14,12 @@ public class CriptoAssimetrica {
     public static KeyPair geraParChaves() throws Exception {
         KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
         keyPairGenerator.initialize(3072);
+        return keyPairGenerator.generateKeyPair();
+    }
+    
+    public static KeyPair geraParChaves(SecureRandom secureRandom) throws Exception {
+        KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+        keyPairGenerator.initialize(3072, secureRandom);
         return keyPairGenerator.generateKeyPair();
     }
 
